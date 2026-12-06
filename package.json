@@ -1,0 +1,10 @@
+{
+  "name": "assetrizz-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ASSETRIZZ showcase and docs site.",
+  "type": "module",
+  "scripts": { "check": "node scripts/check.mjs", "serve": "python3 -m http.server 8080" },
+  "devDependencies": { "puppeteer-core": "^24.0.0" },
+  "license": "MIT"
+}
