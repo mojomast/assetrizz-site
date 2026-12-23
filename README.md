@@ -2,7 +2,7 @@
 
 **Live:** https://mojomast.github.io/assetrizz-site/
 
-A showcase and docs site for [assetrizz](https://github.com/mojomast/assetrizz) (14,641 original 2D game assets) and its Hermes plugin, [assetrizz-hermes](https://github.com/mojomast/assetrizz-hermes). It's laid out like a level-select screen: a title screen, seven stages and a credits roll, with CRT scanlines, parallax, a typewriter dialogue box and chiptune UI sounds (muted until you click **SOUND**).
+A showcase and docs site for [assetrizz](https://github.com/mojomast/assetrizz) (14,641 original 2D game assets, 550 of them props, plus 1,932 riggable animated characters with 580 accessories and 359 clothing packs; the interactive [Character Studio](https://mojomast.github.io/assetrizz/) lives in the main repo) and its Hermes plugin, [assetrizz-hermes](https://github.com/mojomast/assetrizz-hermes). It's laid out like a level-select screen: a title screen, seven stages and a credits roll, with CRT scanlines, parallax, a typewriter dialogue box and chiptune UI sounds (muted until you click **SOUND**).
 
 ## What's on it
 
