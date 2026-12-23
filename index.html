@@ -286,11 +286,176 @@
 
 <div class="dither" aria-hidden="true"></div>
 
-<!-- 1-7 QUICKSTART -->
-<section id="qs" data-stage="1-7 PLAYER ONE">
+<!-- 1-7 RIGGABLE CAST -->
+<section id="cast" data-stage="1-7 RIGGABLE CAST">
+  <button class="coin" data-coin type="button" aria-label="Collect a coin" style="right:5%;top:6rem"></button>
+  <div class="wrap">
+    <header class="stage-head rv"><p class="tag">STAGE 1-7 <span class="badge rel">Live</span> <span class="badge info">new</span></p><h2>The riggable cast</h2><p>1,932 original 2D characters that pass an automated QA gate, each one split into body parts with joints and sockets. Swap heads, arms, legs and shoes between them, dress them in 580 accessories and 359 clothing packs, and animate them with five deterministic animations. Everything runs in the browser or from a few lines of Python.</p></header>
+
+    <div class="cast-strip rv" aria-label="Sample characters from the cast">
+      <figure class="px-box"><img class="pix" src="https://mojomast.github.io/assetrizz/assets/characters/rigchar_001_average_workwear/thumb.webp" alt="Average build, workwear character" loading="lazy"><figcaption>Human · workwear</figcaption></figure>
+      <figure class="px-box"><img class="pix" src="https://mojomast.github.io/assetrizz/assets/characters/rigchar_2001_tall_robot_service_butler/thumb.webp" alt="Tall art deco service butler robot" loading="lazy"><figcaption>Robot · service butler</figcaption></figure>
+      <figure class="px-box"><img class="pix" src="https://mojomast.github.io/assetrizz/assets/characters/rigchar_2101_plussize_monster_mothman/thumb.webp" alt="Plus-size cryptid moth-folk humanoid" loading="lazy"><figcaption>Monster · moth-folk</figcaption></figure>
+      <figure class="px-box"><img class="pix" src="https://mojomast.github.io/assetrizz/assets/characters/rigchar_2202_petite_alien_cyclops/thumb.webp" alt="Petite cyclops alien" loading="lazy"><figcaption>Alien · cyclops</figcaption></figure>
+      <figure class="px-box"><img class="pix" src="https://mojomast.github.io/assetrizz/assets/characters/rigchar_2301_plussize_fantasy_fae/thumb.webp" alt="Plus-size fae woodland spirit" loading="lazy"><figcaption>Fantasy · fae</figcaption></figure>
+    </div>
+
+    <div class="stats cast-stats">
+      <div class="stat px-box rv"><b data-count="1932">1,932</b><span>QA-passing characters</span><em>1,567 human · 96 robot · 84 monster · 92 alien · 93 fantasy</em></div>
+      <div class="stat px-box rv"><b data-count="18">18</b><span>body-part slots you can lock, swap or randomize</span><em>head, body, arms, legs, feet, hands</em></div>
+      <div class="stat px-box rv"><b data-count="580">580</b><span>socket-aligned accessories</span><em>head_top · eyes · neck_acc · back · hand props</em></div>
+      <div class="stat px-box rv"><b data-count="359">359</b><span>clothing packs for 8 body types</span><em>top · bottom · outfit · shoes</em></div>
+      <div class="stat px-box rv"><b data-count="5">5</b><span>deterministic animations</span><em>idle · walk · wave · speaking · typing</em></div>
+      <div class="stat px-box rv"><b data-count="12">12</b><span>expression and viseme patches</span><em>blink plus talk_a through talk_blink</em></div>
+    </div>
+
+    <div class="cast-feats">
+      <article class="cart px-box rv" style="--cc: var(--cyan)">
+        <div class="top"><div><h3>Character Studio</h3></div><span class="badge rel">Live</span></div>
+        <div class="body">Browse and search by theme, profession, species or tag, then lock, re-roll or swap any of the 18 slots. Pick a pose, play the animation, change the expression, and export a transparent PNG or a shareable URL. <a href="https://mojomast.github.io/assetrizz/">Open the Studio</a>.</div>
+      </article>
+      <article class="cart px-box rv" style="--cc: var(--lime)">
+        <div class="top"><div><h3>Rig runtime</h3></div><span class="badge rel">Python</span></div>
+        <div class="body"><code>assets/_rig_shared/rig.py</code> renders any animation at any time, with extra accessories on sockets. <code>kitbash.py</code> snaps parts from different characters together and validates the result. Needs only Pillow and NumPy.</div>
+      </article>
+      <article class="cart px-box rv" style="--cc: var(--amber)">
+        <div class="top"><div><h3>Wardrobe</h3></div><span class="badge rel">Live</span></div>
+        <div class="body">Accessories and clothing are separate PNGs with their own slots and socket coordinates, so they line up on any character. The catalog lists slot, size and file path for each one.</div>
+      </article>
+      <article class="cart px-box rv" style="--cc: var(--pink)">
+        <div class="top"><div><h3>Full-res PNG packs</h3></div><span class="badge info">5.2 GB</span></div>
+        <div class="body">The native-resolution sheets, part plates and <code>rig.json</code> for every character are on the <a href="https://github.com/mojomast/assetrizz/releases/tag/v1.0.0-png-packs">v1.0.0-png-packs release</a>, in five archives with SHA-256 checksums. The WebP parts in the repo already cover the Studio and most rendering.</div>
+      </article>
+    </div>
+
+    <h3 class="stage-head rv" style="font:400 .8rem var(--px);text-transform:uppercase;margin:2.6rem 0 1rem">Anatomy of a character</h3>
+    <div class="two">
+      <div class="box px-box rv"><h3>What's in a rig</h3>
+        <table class="t"><thead><tr><th>file</th><th>contents</th></tr></thead><tbody>
+          <tr><td><code>rig.json</code></td><td><code>terry-hd-rig-v2</code> on an 887×1774 canvas: parts, joints, sockets and head deltas</td></tr>
+          <tr><td><code>VALIDATION.json</code></td><td>automated QA result. Every gallery character has <code>"ok": true</code></td></tr>
+          <tr><td><code>head_ref.png</code>, <code>thumb.webp</code></td><td>head reference and preview image</td></tr>
+          <tr><td><code>assets/</code></td><td>part plates, sleeve strips and head deltas</td></tr>
+        </tbody></table>
+      </div>
+      <div class="box px-box rv"><h3>Animations and expressions</h3>
+        <table class="t"><thead><tr><th>name</th><th>what it does</th></tr></thead><tbody>
+          <tr><td><code>idle</code>, <code>walk</code>, <code>wave</code></td><td>body motion, two-bone IK arms, Bézier sleeve deformation</td></tr>
+          <tr><td><code>speaking</code></td><td>automatic lip-sync visemes</td></tr>
+          <tr><td><code>typing</code></td><td>desk, keyboard and tinted typing hands</td></tr>
+          <tr><td>expressions</td><td>Auto, Neutral, Blink, AH, OO, EE in the Studio</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dither" aria-hidden="true"></div>
+
+<!-- 1-8 INTEGRATION -->
+<section id="integrate" data-stage="1-8 INTEGRATION">
+  <button class="coin" data-coin type="button" aria-label="Collect a coin" style="left:4%;top:10rem"></button>
+  <div class="wrap">
+    <header class="stage-head rv"><p class="tag">STAGE 1-8 <span class="badge info">new</span></p><h2>Integration examples</h2><p>Copy a snippet, run it in the repo or the browser, and you have a character, a frame, a sheet or a prop. Every path and command below comes from the released repository; the catalog counts were checked against the live Studio data.</p></header>
+
+    <ol class="steps">
+      <li><h4>Get the characters</h4>
+        <div class="cp"><button type="button">COPY</button><pre class="code">git clone https://github.com/mojomast/assetrizz.git
+cd assetrizz
+# optional: the full-resolution PNG packs, 5.2 GB in total
+python3 scripts/download_packs.py --only accessories</pre></div>
+        <p class="fine">The WebP parts already sit in <code>gallery/assets/</code>. The downloads are only needed for the full-resolution PNGs.</p></li>
+
+      <li><h4>Filter the catalog in Python</h4>
+        <div class="cp"><button type="button">COPY</button><pre class="code">import json
+
+cat = json.load(open("gallery/data/catalog.json"))
+
+tall_robots = [c for c in cat["characters"]
+               if c["group"] == "robot" and c["body_type"] == "tall"]
+print(len(tall_robots), tall_robots[0]["id"])
+# 10 rigchar_2001_tall_robot_service_butler
+
+workwear_tops = [c for c in cat["clothing"]
+                 if c["slot"] == "top" and c["body_type"] == "plus-size"]</pre></div>
+        <p class="fine">Groups are <code>human</code>, <code>robot</code>, <code>monster</code>, <code>alien</code> and <code>fantasy</code>. Body types are the eight listed above. Each clothing entry gives a <code>path</code> you can open directly.</p></li>
+
+      <li><h4>Render one animated frame with an accessory</h4>
+        <div class="cp"><button type="button">COPY</button><pre class="code">import os, sys
+sys.path.insert(0, "assets/_rig_shared")
+from rig import Rig
+
+acc = os.path.abspath("gallery/assets/accessories")
+rig = Rig("gallery/assets/characters/rigchar_2001_tall_robot_service_butler")
+frame, meta = rig.render(
+    "wave", 0.45, size=(720, 1080),
+    extra_accessories=[
+        {"path": f"{acc}/aviator_sunglasses_eyes.webp", "socket": "eyes",
+         "scale": 0.72, "offset": [0, 0]},
+    ],
+)
+frame.save("butler_wave.png")</pre></div>
+        <p class="fine">Run from the repo root with Pillow and NumPy installed. The animation names are <code>idle</code>, <code>walk</code>, <code>wave</code>, <code>speaking</code> and <code>typing</code>. <code>t</code> is normalized time from 0 to 1, so a loop is a list of frames at <code>t = i / n</code>.</p></li>
+
+      <li><h4>Kitbash a new character from parts</h4>
+        <div class="cp"><button type="button">COPY</button><pre class="code">python3 assets/_rig_shared/kitbash.py \
+  --torso gallery/assets/characters/rigchar_001_average_workwear \
+  --head  gallery/assets/characters/rigchar_2101_plussize_monster_mothman \
+  --arms  gallery/assets/characters/rigchar_2001_tall_robot_service_butler \
+  --legs  gallery/assets/characters/rigchar_002_athletic_tailored \
+  --shoes gallery/assets/characters/rigchar_2305_tall_beastfolk_raccoonfolk \
+  --out   ./custom_rig</pre></div>
+        <p class="fine">Heads, arms, legs and shoes snap to the socket points in each <code>rig.json</code>. Hands are tinted to match the torso unless you pass <code>--no-skin-match</code>, and the result is checked with the same validator the gallery uses.</p></li>
+
+      <li><h4>Check a character's QA and preview its poses</h4>
+        <div class="cp"><button type="button">COPY</button><pre class="code">mkdir -p ./renders
+cp -r gallery/assets/characters/rigchar_2001_tall_robot_service_butler ./renders/butler_rig
+python3 assets/_rig_shared/render_pack.py ./renders/butler_rig --out ./renders/butler_sheet.jpg</pre></div>
+        <p class="fine">Renders a seven-pose contact sheet (idle, blink, speak A and O, walk, wave, typing) and rewrites <code>VALIDATION.json</code> in the copy. Copy first so the repo's files stay untouched.</p></li>
+
+      <li><h4>Use props from the 2D library</h4>
+        <div class="cp"><button type="button">COPY</button><pre class="code">import sqlite3
+
+con = sqlite3.connect("db/assets.db")   # run: bash db/restore.sh  first
+props = con.execute(
+    """SELECT path FROM assets
+        WHERE category = 'props' AND style_pack = ? AND status = 'ok'
+        ORDER BY path LIMIT 20""",
+    ("pixel_32",),
+).fetchall()
+for (path,) in props:
+    print(path)</pre></div>
+        <p class="fine">The 550 props are in the <code>props</code> category of the 14,641-asset catalog. Filter by any of the 23 style packs. The same rows are in <code>assets/manifest.jsonl</code> if you'd rather use <code>jq</code>.</p></li>
+
+      <li><h4>Load a character sprite in a web game</h4>
+        <div class="cp"><button type="button">COPY</button><pre class="code">const BASE = "https://mojomast.github.io/assetrizz/assets/characters/";
+const id = "rigchar_001_average_workwear";
+
+const img = new Image();
+img.crossOrigin = "anonymous";
+img.src = BASE + id + "/thumb.webp";
+img.onload = () => ctx.drawImage(img, x, y, 96, 192);   // ctx: your 2D canvas context</pre></div>
+        <p class="fine">For a playable character, copy the part files from the same folder and drive them with the rig data in <code>rig.json</code>, or pre-render frames with the Python runtime above and load them as a sprite sheet.</p></li>
+    </ol>
+
+    <div class="box px-box rv" style="margin-top:2.4rem"><h3>Where each piece runs</h3>
+      <table class="t"><thead><tr><th>piece</th><th>where</th><th>needs</th></tr></thead><tbody>
+        <tr><td>Character Studio</td><td>browser, GitHub Pages</td><td>nothing to install</td></tr>
+        <tr><td>Catalog and wardrobe lookups</td><td>Python or JavaScript on <code>catalog.json</code></td><td>the standard library</td></tr>
+        <tr><td><code>rig.py</code>, <code>kitbash.py</code>, <code>render_pack.py</code></td><td>Python, in the repo</td><td>Pillow, NumPy</td></tr>
+        <tr><td>2D library search</td><td>Hermes agent with <code>assetrizz_search</code></td><td>the plugin, see Player one</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+<div class="dither" aria-hidden="true"></div>
+
+<!-- 1-9 QUICKSTART -->
+<section id="qs" data-stage="1-9 PLAYER ONE">
   <button class="coin" data-coin type="button" aria-label="Collect a coin" style="right:6%;top:30rem"></button>
   <div class="wrap">
-    <header class="stage-head rv"><p class="tag">STAGE 1-7</p><h2>Player one: install</h2><p>You need Hermes 0.23.0 or newer and Python 3.10 or newer (the same environment Hermes runs in).</p></header>
+    <header class="stage-head rv"><p class="tag">STAGE 1-9</p><h2>Player one: install</h2><p>You need Hermes 0.23.0 or newer and Python 3.10 or newer (the same environment Hermes runs in).</p></header>
     <div class="tabs rv" role="tablist" aria-label="Install path" style="margin-top:0"><button class="fchip" role="tab" id="t-rel" aria-pressed="true">Released · v0.2.0 · sprites + scenes</button><button class="fchip" role="tab" id="t-pre" aria-pressed="false">Preview · audio · v0.3.0 branch</button></div>
     <div class="qs">
       <div id="qs-body"></div>

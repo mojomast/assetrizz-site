@@ -1,4 +1,4 @@
-import { $, $$, esc, reduced, sleep } from './util.js';
+import { $, $$, esc, reduced, sleep, copyButtons } from './util.js';
 import { snd } from './sound.js';
 import { initVault } from './vault.js';
 import { initFlow } from './flow.js';
@@ -86,12 +86,14 @@ const TILES = [
   { id: 'playtest', n: '1-4', t: 'Playtest', d: 'Meadow Ranger before and after. Drag the slider, then play both.', b: ['info', 'Demo'], img: 'before-after' },
   { id: 'audio', n: '1-5', t: 'Sound lab', d: 'Real synthesized effects and a MIDI piano roll. On an open PR, coming in 0.3.0.', b: ['pre', 'Preview'], img: 'audio' },
   { id: 'safe', n: '1-6', t: 'Safe mode', d: 'Offline modes, hash-pinned fetches and the guardrails around the model.', b: ['rel', 'Released'], img: 'safe' },
-  { id: 'qs', n: '1-7', t: 'Player one', d: 'Install steps for the release and for the audio preview branch, plus prompts.', b: ['info', 'Docs'], img: 'quickstart' },
+  { id: 'cast', n: '1-7', t: 'Riggable cast', d: '1,932 rigged characters, 580 accessories and 359 clothing packs, with the Character Studio.', b: ['rel', 'Live'], src: 'https://mojomast.github.io/assetrizz/assets/characters/rigchar_001_average_workwear/thumb.webp' },
+  { id: 'integrate', n: '1-8', t: 'Integration', d: 'Copy-paste examples: catalog queries, rig rendering, kitbash, props and web sprites.', b: ['info', 'New'], mosaic: true },
+  { id: 'qs', n: '1-9', t: 'Player one', d: 'Install steps for the release and for the audio preview branch, plus prompts.', b: ['info', 'Docs'], img: 'quickstart' },
 ];
 const grid = $('#select-grid'); let sel = 0;
 grid.innerHTML = TILES.map((t, i) => `<button type="button" class="tile${i === 0 ? ' sel' : ''}" role="option" data-id="${t.id}" aria-selected="${i === 0}">
   <span class="badge ${t.b[0]}">${t.b[1]}</span>
-  <div class="th">${t.mosaic ? `<div class="mosaic">${MOSAIC.map((m) => `<img class="pix" src="./sprites/pixel_32/${m}.png" alt="" loading="lazy">`).join('')}</div>` : `<img src="./img/${t.img}.webp" alt="" loading="lazy" width="1152" height="864">`}</div>
+  <div class="th">${t.mosaic ? `<div class="mosaic">${MOSAIC.map((m) => `<img class="pix" src="./sprites/pixel_32/${m}.png" alt="" loading="lazy">`).join('')}</div>` : t.src ? `<img class="pix" src="${t.src}" alt="" loading="lazy" style="object-fit:contain;background:#0d0a26">` : `<img src="./img/${t.img}.webp" alt="" loading="lazy" width="1152" height="864">`}</div>
   <div class="meta"><div class="n">STAGE ${t.n}</div><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p></div></button>`).join('');
 const tiles = $$('.tile', grid), info = $('#infobar');
 function pick(i, focus) { sel = (i + tiles.length) % tiles.length; tiles.forEach((t, k) => { t.classList.toggle('sel', k === sel); t.setAttribute('aria-selected', k === sel); }); info.textContent = `STAGE ${TILES[sel].n} · ${TILES[sel].t.toUpperCase()} — ${TILES[sel].d}`; if (focus) tiles[sel].focus({ preventScroll: true }); }
@@ -147,4 +149,5 @@ const LINES = [
   try { await initLab(); } catch (e) { console.warn('lab failed', e); }
   observeReveals();
 })();
+copyButtons(document);
 observeReveals();
