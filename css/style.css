@@ -320,6 +320,10 @@ table.t code { color: var(--amber); font-size: .88rem; }
 .cast-strip img { height: 170px; width: 100%; object-fit: contain; image-rendering: pixelated; }
 .cast-strip figcaption { font: 400 .5rem/1.5 var(--px); color: var(--dim); margin-top: .6rem; text-transform: uppercase; }
 .cast-stats { margin-top: 0; }
+.scene-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.4rem; margin-bottom: 2.4rem; }
+.scene-grid .art { --bc: var(--line2); }
+.scene-grid .art img { aspect-ratio: 16 / 9; object-fit: cover; }
+.scene-grid .art figcaption { font-size: .92rem; }
 .cast-feats { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.6rem; margin-top: 1rem; }
 .steps .cp pre { margin: 0; }
 .steps .fine { margin: .6rem 0 0; }
